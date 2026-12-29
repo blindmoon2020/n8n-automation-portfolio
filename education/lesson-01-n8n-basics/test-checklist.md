@@ -9,19 +9,26 @@
 |---|---|---|---|---|
 | T01 | اجرای Manual Trigger | شروع اجرای Workflow | اجرای Workflow با کلیک روی Execute workflow آغاز شد. | قبول |
 | T02 | اجرای Edit Fields | تولید فیلد message | در Output تعداد 1 item نمایش داده شد و مقدار message برابر با Hello from my first n8n workflow بود. | قبول |
-| T03 | تغییر متن message | نمایش متن جدید | هنوز اجرا نشده است. | در انتظار |
+| T03 | تغییر متن message | نمایش متن جدید | مقدار Value به My first automation is working تغییر کرد؛ Output شامل 1 item و message با همین مقدار جدید بود. | قبول |
 | T04 | حذف اتصال Nodeها | مرحله دوم ورودی نگیرد | هنوز اجرا نشده است. | در انتظار |
 | T05 | اتصال مجدد و اجرا | اجرای موفق مجدد | هنوز اجرا نشده است. | در انتظار |
 
 ## شواهد آزمون‌های انجام‌شده
 
-خروجی واقعی گزارش‌شده از محیط n8n:
-
+خروجی واقعی آزمون T02:
 ```text
 Output
 1 item
 message
 Hello from my first n8n workflow
+```
+
+خروجی واقعی آزمون T03:
+```text
+Output
+1 item
+message
+My first automation is working
 ```
 
 در بخش ورودی Trigger پیام زیر دیده شد:
