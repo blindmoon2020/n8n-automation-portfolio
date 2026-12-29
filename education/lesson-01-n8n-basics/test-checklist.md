@@ -10,7 +10,7 @@
 | T01 | اجرای Manual Trigger | شروع اجرای Workflow | اجرای Workflow با کلیک روی Execute workflow آغاز شد. | قبول |
 | T02 | اجرای Edit Fields | تولید فیلد message | در Output تعداد 1 item نمایش داده شد و مقدار message برابر با Hello from my first n8n workflow بود. | قبول |
 | T03 | تغییر متن message | نمایش متن جدید | مقدار Value به My first automation is working تغییر کرد؛ Output شامل 1 item و message با همین مقدار جدید بود. | قبول |
-| T04 | حذف اتصال Nodeها | مرحله دوم ورودی نگیرد | هنوز اجرا نشده است. | در انتظار |
+| T04 | حذف اتصال Nodeها | مرحله دوم ورودی نگیرد | پس از حذف اتصال و اجرای کل Workflow با Execute workflow، Node اول (Manual Trigger) سبز شد و Node دوم اجرا نشد. | قبول |
 | T05 | اتصال مجدد و اجرا | اجرای موفق مجدد | هنوز اجرا نشده است. | در انتظار |
 
 ## شواهد آزمون‌های انجام‌شده
@@ -30,6 +30,12 @@ Output
 message
 My first automation is working
 ```
+
+شاهد آزمون T04:
+- اتصال بین Manual Trigger و Edit Fields قطع بود.
+- کل Workflow با دکمه Execute workflow اجرا شد.
+- Manual Trigger سبز شد.
+- Node دوم اجرا نشد و خروجی جدیدی تولید نکرد.
 
 در بخش ورودی Trigger پیام زیر دیده شد:
 ```text
