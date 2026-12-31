@@ -1,6 +1,6 @@
 # گزارش آزمون اجرایی — پروژه ۱: Lead Management Mini CRM
 
-تاریخ اجرا: 2026-12-30  
+تاریخ اجرا: 2026-12-30 و 2026-12-31  
 محیط: n8n محلی، نسخه 2.50.20  
 Workflow: `01 - Lead Management CRM`
 
@@ -62,6 +62,21 @@ Workflow: `01 - Lead Management CRM`
 | CRM-T17 | شماره نامعتبر `09121234567` | یک Item در False | False Branch: 1 item | قبول |
 | CRM-T18 | شماره نامعتبر `+0123456789` | یک Item در False | False Branch: 1 item | قبول |
 | CRM-T19 | بازگرداندن شماره معتبر `+989121234567` | یک Item در True | کاربر اجرای موفق را تأیید کرد | قبول |
+| CRM-T20 | اتصال Edit Fields1 به خروجی True و تنظیم `validation_status=VALID` با حفظ ورودی‌های دیگر | عبور داده معتبر و حفظ نام، ایمیل و تلفن | خروجی یک Item با هر سه فیلد و `VALID` مشاهده شد | قبول |
+| CRM-T21 | اتصال Edit Fields2 به خروجی False و تنظیم `validation_status=INVALID` با حفظ ورودی‌های دیگر | عبور داده نامعتبر و حفظ فیلدهای ورودی | با ایمیل `abc` خروجی یک Item شامل نام، ایمیل، تلفن و `INVALID` مشاهده شد | قبول |
+| CRM-T22 | اجرای دوباره با ایمیل معتبر `ali@example.com` و بررسی شاخه True | True Branch: یک Item؛ خروجی نهایی `VALID` | True Branch یک Item داشت و خروجی Edit Fields1 مقدار `VALID` نشان داد | قبول |
+
+## مسیرهای نهایی اعتبارسنجی
+
+ساختار فعلی پس از افزودن دو مسیر:
+
+`Manual Trigger → Edit Fields → IF`
+
+- خروجی **True** به `Edit Fields1` متصل است؛ فیلد `validation_status` با مقدار `VALID` تنظیم شده و گزینه `Include Other Input Fields` روشن است.
+- خروجی **False** به `Edit Fields2` متصل است؛ فیلد `validation_status` با مقدار `INVALID` تنظیم شده و گزینه `Include Other Input Fields` روشن است.
+- در اجرای داده معتبر، True Branch یک Item داشت و خروجی Edit Fields1 شامل `VALID` بود.
+- در اجرای داده نامعتبر با ایمیل `abc`، False Branch یک Item داشت و خروجی Edit Fields2 شامل `INVALID` بود.
+- هنگام بررسی اجرای معتبر، خاکستری بودن شاخه False طبیعی بود؛ چون اجرای جاری از شاخه True عبور کرده بود.
 
 ## نکات و محدودیت‌ها
 
